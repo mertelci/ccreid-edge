@@ -1,0 +1,7 @@
+MODEL:
+  NAME: osnet_x1_0
+  FEATURE_DIM: 1024
+LOSS:
+  CLA_LOSS: crossentropylabelsmooth
+  CAL: cal
+TAG: osnet-cels-cal
