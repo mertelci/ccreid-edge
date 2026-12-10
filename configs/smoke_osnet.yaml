@@ -1,0 +1,14 @@
+MODEL:
+  NAME: osnet_x1_0
+  FEATURE_DIM: 1024
+LOSS:
+  CLA_LOSS: crossentropylabelsmooth
+  CAL: cal
+TAG: smoke-osnet
+TRAIN:
+  MAX_EPOCH: 2
+  START_EPOCH_CC: 1
+  START_EPOCH_ADV: 1
+TEST:
+  EVAL_STEP: 1
+  START_EVAL: 0
