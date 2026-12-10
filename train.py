@@ -2,7 +2,10 @@ import time
 import datetime
 import logging
 import torch
-from apex import amp
+try:
+    from apex import amp
+except ImportError:
+    amp = None
 from tools.utils import AverageMeter
 
 
@@ -25,7 +28,7 @@ def train_cal(config, epoch, model, classifier, clothes_classifier, criterion_cl
     end = time.time()
     for batch_idx, (imgs, pids, camids, clothes_ids) in enumerate(trainloader):
         # Get all positive clothes classes (belonging to the same identity) for each sample
-        pos_mask = pid2clothes[pids]
+        pos_mask = pid2clothes[pids.cpu()]
         imgs, pids, clothes_ids, pos_mask = imgs.cuda(), pids.cuda(), clothes_ids.cuda(), pos_mask.float().cuda()
         # Measure data loading time
         data_time.update(time.time() - end)
