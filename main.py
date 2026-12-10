@@ -12,8 +12,10 @@ import torch.nn as nn
 import torch.optim as optim
 from torch.optim import lr_scheduler
 from torch import distributed as dist
-from apex import amp
-
+try:
+    from apex import amp
+except ImportError:
+    amp = None
 from configs.default_img import get_img_config
 from configs.default_vid import get_vid_config
 from data import build_dataloader
