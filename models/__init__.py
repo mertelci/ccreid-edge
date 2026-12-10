@@ -1,11 +1,14 @@
 import logging
 from models.classifier import Classifier, NormalizedClassifier
 from models.img_resnet import ResNet50
+from models.img_osnet import OSNetReID
 from models.vid_resnet import C2DResNet50, I3DResNet50, AP3DResNet50, NLResNet50, AP3DNLResNet50
 
 
 __factory = {
     'resnet50': ResNet50,
+    'osnet_x1_0': OSNetReID,
+    'osnet_x0_5': OSNetReID,
     'c2dres50': C2DResNet50,
     'i3dres50': I3DResNet50,
     'ap3dres50': AP3DResNet50,
