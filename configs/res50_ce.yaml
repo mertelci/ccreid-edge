@@ -1,0 +1,9 @@
+MODEL:
+  NAME: resnet50
+LOSS:
+  CLA_LOSS: crossentropylabelsmooth
+  CAL: cal
+TAG: res50-ce
+TRAIN:
+  START_EPOCH_CC: 1000
+  START_EPOCH_ADV: 1000
