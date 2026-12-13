@@ -42,6 +42,7 @@ def parse_option():
     parser.add_argument('--eval', action='store_true', help="evaluation only")
     parser.add_argument('--tag', type=str, help='tag for log file')
     parser.add_argument('--gpu', default='0', type=str, help='gpu device ids for CUDA_VISIBLE_DEVICES')
+    parser.add_argument('--seed', type=int, default=None, help='random seed (overrides config)')
 
     args, unparsed = parser.parse_known_args()
     if args.dataset in VID_DATASET:
