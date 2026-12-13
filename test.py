@@ -1,4 +1,6 @@
 import time
+import os
+FLIP = os.environ.get('REID_NOFLIP', '0') != '1'
 import datetime
 import logging
 import numpy as np
@@ -30,11 +32,10 @@ def concat_all_gather(tensors, num_total_examples):
 def extract_img_feature(model, dataloader):
     features, pids, camids, clothes_ids = [], torch.tensor([]), torch.tensor([]), torch.tensor([])
     for batch_idx, (imgs, batch_pids, batch_camids, batch_clothes_ids) in enumerate(dataloader):
-        flip_imgs = torch.flip(imgs, [3])
-        imgs, flip_imgs = imgs.cuda(), flip_imgs.cuda()
+        imgs = imgs.cuda()
         batch_features = model(imgs)
-        batch_features_flip = model(flip_imgs)
-        batch_features += batch_features_flip
+        if FLIP:
+            batch_features += model(torch.flip(imgs, [3]))
         batch_features = F.normalize(batch_features, p=2, dim=1)
 
         features.append(batch_features.cpu())
