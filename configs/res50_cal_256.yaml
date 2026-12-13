@@ -1,0 +1,9 @@
+MODEL:
+  NAME: resnet50
+DATA:
+  HEIGHT: 256
+  WIDTH: 128
+LOSS:
+  CLA_LOSS: crossentropylabelsmooth
+  CAL: cal
+TAG: res50-cal-256
