@@ -149,6 +149,8 @@ def update_config(config, args):
         config.GPU = args.gpu
     if args.amp:
         config.TRAIN.AMP = True
+    if getattr(args, 'seed', None) is not None:
+        config.SEED = args.seed
 
     # output folder
     config.OUTPUT = os.path.join(config.OUTPUT, config.DATA.DATASET, config.TAG)
