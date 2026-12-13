@@ -1,0 +1,13 @@
+MODEL:
+  NAME: osnet_x1_0
+  FEATURE_DIM: 1024
+DATA:
+  HEIGHT: 256
+  WIDTH: 128
+LOSS:
+  CLA_LOSS: crossentropylabelsmooth
+  CAL: cal
+TAG: osnet-ce-256
+TRAIN:
+  START_EPOCH_CC: 1000
+  START_EPOCH_ADV: 1000
