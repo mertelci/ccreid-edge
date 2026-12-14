@@ -93,7 +93,7 @@ def main(config):
     start_epoch = config.TRAIN.START_EPOCH
     if config.MODEL.RESUME:
         logger.info("Loading checkpoint from '{}'".format(config.MODEL.RESUME))
-        checkpoint = torch.load(config.MODEL.RESUME)
+        checkpoint = torch.load(config.MODEL.RESUME, map_location='cpu', weights_only=False)
         model.load_state_dict(checkpoint['model_state_dict'])
         classifier.load_state_dict(checkpoint['classifier_state_dict'])
         if config.LOSS.CAL == 'calwithmemory':
