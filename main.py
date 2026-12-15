@@ -43,6 +43,7 @@ def parse_option():
     parser.add_argument('--tag', type=str, help='tag for log file')
     parser.add_argument('--gpu', default='0', type=str, help='gpu device ids for CUDA_VISIBLE_DEVICES')
     parser.add_argument('--seed', type=int, default=None, help='random seed (overrides config)')
+    parser.add_argument('--opts', nargs='*', default=[], help='config overrides, e.g. DATA.VAL_IDS 25 AUG.GRAY_PROB 0.2')
 
     args, unparsed = parser.parse_known_args()
     if args.dataset in VID_DATASET:

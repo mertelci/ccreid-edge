@@ -118,3 +118,37 @@ class RandomErasing(object):
                 return img
 
         return img
+
+
+class RandomGray(object):
+    """
+    With probability p, convert the image to grayscale (kept as 3 channels).
+    Goal: make the model rely less on clothing colour.
+    p = 0 does nothing and draws no random number (old results stay reproducible).
+    """
+    def __init__(self, p=0.0):
+        self.p = p
+
+    def __call__(self, img):
+        if self.p > 0 and random.uniform(0, 1) < self.p:
+            return img.convert('L').convert('RGB')
+        return img
+
+
+class RandomChannelShuffle(object):
+    """
+    With probability p, reorder the R, G, B channels with a random non-identity permutation.
+    Clothing colour changes while shape and texture stay the same.
+    p = 0 does nothing and draws no random number.
+    """
+    PERMS = [(0, 2, 1), (1, 0, 2), (1, 2, 0), (2, 0, 1), (2, 1, 0)]
+
+    def __init__(self, p=0.0):
+        self.p = p
+
+    def __call__(self, img):
+        if self.p > 0 and random.uniform(0, 1) < self.p:
+            ch = img.convert('RGB').split()
+            perm = random.choice(self.PERMS)
+            return Image.merge('RGB', [ch[i] for i in perm])
+        return img

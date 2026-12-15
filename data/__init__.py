@@ -40,6 +40,10 @@ def build_dataset(config):
                                                  sampling_step=config.DATA.SAMPLING_STEP,
                                                  seq_len=config.AUG.SEQ_LEN, 
                                                  stride=config.AUG.SAMPLING_STRIDE)
+    elif config.DATA.DATASET == 'prcc':
+        dataset = __factory[config.DATA.DATASET](root=config.DATA.ROOT,
+                                                 val_ids=config.DATA.VAL_IDS,
+                                                 val_seed=config.DATA.VAL_SEED)
     else:
         dataset = __factory[config.DATA.DATASET](root=config.DATA.ROOT)
 
@@ -51,6 +55,8 @@ def build_img_transforms(config):
         T.Resize((config.DATA.HEIGHT, config.DATA.WIDTH)),
         T.RandomCroping(p=config.AUG.RC_PROB),
         T.RandomHorizontalFlip(p=config.AUG.RF_PROB),
+        T.RandomChannelShuffle(p=config.AUG.CS_PROB),
+        T.RandomGray(p=config.AUG.GRAY_PROB),
         T.ToTensor(),
         T.Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225]),
         T.RandomErasing(probability=config.AUG.RE_PROB)

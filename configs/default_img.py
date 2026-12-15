@@ -24,6 +24,10 @@ _C.DATA.TRAIN_BATCH = 32
 _C.DATA.TEST_BATCH = 128
 # The number of instances per identity for training sampler
 _C.DATA.NUM_INSTANCES = 8
+# PRCC only: number of TRAINING identities held out as a validation query/gallery set (0 = off, use the real test set)
+_C.DATA.VAL_IDS = 0
+# Random seed that decides which identities are held out (keep fixed across experiments)
+_C.DATA.VAL_SEED = 0
 # -----------------------------------------------------------------------------
 # Augmentation settings
 # -----------------------------------------------------------------------------
@@ -34,6 +38,10 @@ _C.AUG.RC_PROB = 0.5
 _C.AUG.RE_PROB = 0.5
 # Random flip prob
 _C.AUG.RF_PROB = 0.5
+# Random grayscale prob (0 = off). Reduces reliance on clothing colour.
+_C.AUG.GRAY_PROB = 0.0
+# Random RGB channel shuffle prob (0 = off). Changes clothing colour, keeps shape.
+_C.AUG.CS_PROB = 0.0
 # -----------------------------------------------------------------------------
 # Model settings
 # -----------------------------------------------------------------------------
@@ -151,6 +159,9 @@ def update_config(config, args):
         config.TRAIN.AMP = True
     if getattr(args, 'seed', None) is not None:
         config.SEED = args.seed
+    # command-line overrides: --opts KEY VALUE KEY VALUE ...
+    if getattr(args, 'opts', None):
+        config.merge_from_list(args.opts)
 
     # output folder
     config.OUTPUT = os.path.join(config.OUTPUT, config.DATA.DATASET, config.TAG)
